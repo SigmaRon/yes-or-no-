@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Girlfriend?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        #container {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 90vw;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3em;
+            color: #e74c3c;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        #buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 80px;
+        }
+
+        button {
+            padding: 20px 50px;
+            font-size: 1.5em;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transform: scale(1);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        #noBtn {
+            background: #95a5a6;
+            color: white;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.2s;
+        }
+
+        #noBtn:hover {
+            background: #7f8c8d;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: #e74c3c;
+            min-height: 30px;
+            font-weight: 600;
+        }
+
+        #attemptCounter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(231, 76, 60, 0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        /* Celebration Screen */
+        #celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            z-index: 100;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #celebration h1 {
+            font-size: 4em;
+            color: white;
+            animation: bounce 0.5s infinite alternate;
+            margin-bottom: 30px;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+
+        .meme-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            max-width: 90vw;
+        }
+
+        .meme {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        #finalMessage {
+            font-size: 2em;
+            color: white;
+            margin-top: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            button { padding: 15px 30px; font-size: 1.2em; }
+            #container { padding: 30px 20px; }
+            .meme { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div id="hearts"></div>
+
+    <div id="container">
+        <div id="attemptCounter">Attempts: <span id="count">0</span>/10</div>
+        <h1>Will You Be My Girlfriend?</h1>
+        <p class="subtitle">I've been wanting to ask you this...</p>
+
+        <div id="buttons">
+            <button id="yesBtn" onclick="sayYes()">YES! 💕</button>
+            <button id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()">No</button>
+        </div>
+
+        <div id="message"></div>
+    </div>
+
+    <!-- Celebration Screen -->
+    <div id="celebration">
+        <h1>SHE SAID YES! 🎉💕</h1>
+        <div class="meme-container" id="memeContainer"></div>
+        <div id="finalMessage">Best day ever! I love you! ❤️</div>
+    </div>
+
+    <script>
+        let attempts = 0;
+        const maxAttempts = 10;
+        const messages = [
+            "Are you sure? 🤔",
+            "Think again! 💭",
+            "Please? 🥺",
+            "I'll be good! 😇",
+            "Don't break my heart! 💔",
+            "Pretty please? 🌹",
+            "You're so mean! 😢",
+            "One more chance? 🎲",
+            "I'm begging! 🙏",
+            "Okay, you win... 😏"
+        ];
+
+        // Celebration meme URLs (using reliable images)
+        const celebrationMemes = [
+            "https://media.tenor.com/YcjMpOSyz2AAAAAM/marin-kitagawa-blush.gif",
+            "https://media.tenor.com/28LwTmfU58cAAAAe/anime-happy.png",
+            "https://media.tenor.com/XpOVHJWYrckAAAAM/celebration-tuvigif.gif",
+            "https://media.tenor.com/mMdISEZLmKUAAAAM/jumping-yay.gif",
+            "https://media.tenor.com/1WljoHHuIeoAAAAM/cute.gif",
+            "https://images.stockcake.com/public/9/e/3/9e344496-5b7f-45f7-8bac-aeed43927caf_large/victorious-anime-celebration-stockcake.jpg",
+            "https://images.stockcake.com/public/4/a/3/4a3b90b6-5056-4fca-b168-74523f7308b7_large/joyful-anime-celebration-stockcake.jpg",
+            "https://images.stockcake.com/public/7/5/4/754591cf-9be7-43d5-9d94-8a77db8a4358_large/victory-jump-celebration-stockcake.jpg"
+        ];
+
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartSymbols = ['💕', '💖', '💗', '💓', '💝', '🌸', '✨'];
+
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 7000);
+            }, 500);
+        }
+
+        createHearts();
+
+        function moveNo() {
+            if (attempts >= maxAttempts) {
+                // Transform NO into YES
+                const noBtn = document.getElementById('noBtn');
+                noBtn.textContent = "YES! 💕";
+                noBtn.style.background = "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)";
+                noBtn.style.transform = "scale(1.2)";
+                noBtn.onclick = sayYes;
+                noBtn.onmouseover = null;
+                document.getElementById('message').textContent = "Okay fine, click me! 😘";
+                return;
+            }
+
+            attempts++;
+            document.getElementById('count').textContent = attempts;
+
+            const noBtn = document.getElementById('noBtn');
+            const container = document.getElementById('buttons');
+            const containerRect = container.getBoundingClientRect();
+
+            // Calculate random position within container
+            const maxX = containerRect.width - noBtn.offsetWidth;
+            const maxY = containerRect.height - noBtn.offsetHeight;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transform = 'translate(0, 0) scale(0.9)';
+
+            // Show message
+            document.getElementById('message').textContent = messages[attempts - 1] || "Click YES! 💕";
+
+            // Make button smaller each time
+            const scale = Math.max(0.5, 1 - (attempts * 0.05));
+            noBtn.style.transform = `scale(${scale})`;
+        }
+
+        function sayYes() {
+            const celebration = document.getElementById('celebration');
+            const memeContainer = document.getElementById('memeContainer');
+
+            celebration.style.display = 'flex';
+
+            // Add memes with delay
+            celebrationMemes.forEach((url, index) => {
+                setTimeout(() => {
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.className = 'meme';
+                    img.alt = 'Celebration!';
+                    memeContainer.appendChild(img);
+                }, index * 200);
+            });
+
+            // Create confetti
+            createConfetti();
+
+            // Play celebration sound (optional - browser might block)
+            // const audio = new Audio('celebration.mp3');
+            // audio.play().catch(() => {});
+        }
+
+        function createConfetti() {
+            const colors = ['#f093fb', '#f5576c', '#ffd700', '#00ff88', '#00ccff', '#ff6b9d'];
+
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.getElementById('celebration').appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 30);
+            }
+
+            // Keep creating confetti
+            setInterval(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                document.getElementById('celebration').appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }, 200);
+        }
+
+        // Prevent right click
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+</body>
+</html>
